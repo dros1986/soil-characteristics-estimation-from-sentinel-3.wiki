@@ -73,7 +73,6 @@ To train the system, it is required to a JSON configuration file such this one:
   "val": "r2",
   "weight_decay": 0.0015482062686671416
 }
-}
 ```
 
 The parameters for managing data are:
