@@ -81,36 +81,23 @@ The parameters for managing data are:
 * **src_vars** are the input variables
 * **tgt_vars** are the soil variables that you want to estimate
 
+The parameters for configurating the network are:
+
 * **minf** minimum number of filters (e.g. 32)
 * **maxf** maximum number of filters (e.g. 64)
 * **nlayers** number of layers
 * **non_linearity** to specify the non linearity to be used in the model
 
-* **batch_momentum** for setting the momentum of the batch normalization.
-* **batch_size** batch size
-* **learning_rate** learning rate
-
-
-The parameters for configurating the network are:
-* **minsz** the network will be set so that the feature maps are reduced through convolutive layers until that dimension. Then fully connected layer will perform the prediction
-* **powf** the power of 2 indicating the number of filters in the first convolutive layer. The following layers will double the number
-* **max_powf** used to set a limit at the number of filters used in convolutive layers. 2^maxpowf is the maximum number of filters
-* **nbsr** stands for 'number of blocks at same resolution'. Indicates if, for each size, add convolutive blocks that do not change the size. If 0, only downsampling convolutive layers will be used
-* **leak** if > 0, uses LeakyReLU with a leak of that value. Otherwise it will use ReLUs
-* **use_batchnorm** weather to use batch normalization or not
-
-
-The final architecture will have $N_b$ convolutive blocks:
-
-$N_b = \left \lfloor log_2 \frac{insz}{minsz} \right \rfloor$
-
 
 The parameters for the training routine are:
+
 * **batch_size** for setting the size of the batch
 * **learning_rate** is the learning rate
 * **weight_decay** for ADAM's weight decay
 * **loss** the loss used during training. It can be l1 or l2, which correspond respectively to MAE and MSE without square root
 * **val** the metric used for chosing the best model.
+
+
 
 
 ## Launch the training
